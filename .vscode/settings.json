@@ -1,0 +1,83 @@
+{
+  // ============================================
+  // SOLIDITY - Nomic Foundation Extension Config
+  // ============================================
+  
+  // Force Nomic Foundation extension as the default for Solidity
+  "[solidity]": {
+    "editor.defaultFormatter": "NomicFoundation.hardhat-solidity",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4
+  },
+
+  // Disable Juan Blanco's extension if installed (Nomic takes priority)
+  "solidity.formatter": "prettier",
+  
+  // Validation settings - run on change for immediate feedback
+  "solidity.validation.onChange": true,
+  "solidity.validation.onSave": true,
+  "solidity.validation.onOpen": true,
+  
+  // Package manager - use npm (node_modules)
+  "solidity.packageDefaultDependenciesContractsDirectory": "",
+  "solidity.packageDefaultDependenciesDirectory": "node_modules",
+  
+  // Remappings for IDE resolution
+  "solidity.remappings": [
+    "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=node_modules/forge-std/src/"
+  ],
+
+  // Compiler version (should match foundry.toml)
+  "solidity.compileUsingRemoteVersion": "v0.8.28",
+
+  // ============================================
+  // PRETTIER CONFIG
+  // ============================================
+  "prettier.documentSelectors": ["**/*.sol"],
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  
+  // ============================================
+  // FILE ASSOCIATIONS
+  // ============================================
+  "files.associations": {
+    "*.sol": "solidity",
+    "foundry.toml": "toml",
+    ".env": "dotenv",
+    ".env.*": "dotenv"
+  },
+
+  // ============================================
+  // EXPLORER SETTINGS
+  // ============================================
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/out": true,
+    "**/cache": true,
+    "**/.git": true
+  },
+
+  // ============================================
+  // TERMINAL SETTINGS
+  // ============================================
+  "terminal.integrated.env.windows": {
+    "PATH": "${env:PATH}"
+  },
+  "terminal.integrated.env.linux": {
+    "PATH": "${env:PATH}"
+  },
+  "terminal.integrated.env.osx": {
+    "PATH": "${env:PATH}"
+  },
+
+  // ============================================
+  // SEARCH EXCLUSIONS
+  // ============================================
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/out": true,
+    "**/cache": true,
+    "**/broadcast": true
+  }
+}

@@ -1,0 +1,17 @@
+# Husky pre-commit hook
+# This runs before every commit to ensure code quality
+
+echo "🔍 Running pre-commit checks..."
+
+# Format Solidity files
+echo "✨ Formatting Solidity files..."
+npx prettier --write "src/**/*.sol" "test/**/*.sol" "script/**/*.sol" 2>/dev/null || true
+
+# Run linter (non-blocking, just for info)
+echo "🔍 Running linter..."
+npm run lint 2>/dev/null || echo "⚠️  Linting warnings found (non-blocking)"
+
+# Add formatted files back to staging
+git add -u
+
+echo "✅ Pre-commit checks complete!"

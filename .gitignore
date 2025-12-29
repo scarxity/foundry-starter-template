@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Foundry build artifacts
+out/
+cache/
+cache_forge/
+
+# Broadcast artifacts (transaction data from deployments)
+broadcast/
+
+# Coverage reports
+coverage/
+lcov.info
+
+# Docs
+docs/
+
+# Dotenv files (NEVER commit these!)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Generated files
+abi/
+gas-report.txt
+.gas-snapshot
+
+# Local development
+anvil.json

@@ -1,0 +1,9 @@
+# Ignore artifacts
+out/
+cache/
+broadcast/
+node_modules/
+abi/
+
+# Ignore env files
+*.log

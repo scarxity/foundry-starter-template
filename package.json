@@ -1,0 +1,41 @@
+{
+  "name": "foundry-starter-template",
+  "version": "1.0.0",
+  "description": "Production-ready Foundry template with npm-based dependency management",
+  "keywords": [
+    "solidity",
+    "foundry",
+    "ethereum",
+    "smart-contracts",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test",
+    "test:gas": "forge test --gas-report",
+    "test:coverage": "forge coverage",
+    "lint": "solhint 'src/**/*.sol' 'test/**/*.sol' 'script/**/*.sol'",
+    "lint:fix": "solhint 'src/**/*.sol' 'test/**/*.sol' 'script/**/*.sol' --fix",
+    "format": "prettier --write 'src/**/*.sol' 'test/**/*.sol' 'script/**/*.sol'",
+    "format:check": "prettier --check 'src/**/*.sol' 'test/**/*.sol' 'script/**/*.sol'",
+    "clean": "forge clean && rimraf cache out",
+    "snapshot": "forge snapshot",
+    "deploy:sepolia": "forge script script/Deploy.s.sol:DeployScript --rpc-url sepolia --broadcast --verify",
+    "deploy:mainnet": "forge script script/Deploy.s.sol:DeployScript --rpc-url mainnet --broadcast --verify",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.1.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "husky": "^9.1.7",
+    "prettier": "^3.4.2",
+    "prettier-plugin-solidity": "^1.4.1",
+    "rimraf": "^6.0.1",
+    "solhint": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

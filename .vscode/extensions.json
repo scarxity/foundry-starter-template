@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "NomicFoundation.hardhat-solidity",
+    "esbenp.prettier-vscode",
+    "tamasfe.even-better-toml",
+    "mikestead.dotenv",
+    "GitHub.copilot"
+  ],
+  "unwantedRecommendations": [
+    "juanblanco.solidity"
+  ]
+}

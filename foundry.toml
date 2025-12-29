@@ -1,0 +1,76 @@
+# Foundry Configuration
+# https://book.getfoundry.sh/reference/config/
+
+[profile.default]
+# Source directories
+src = "src"
+out = "out"
+libs = ["node_modules"]
+test = "test"
+script = "script"
+cache_path = "cache"
+
+# Compiler settings
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+
+# Auto-detect remappings from node_modules (critical for npm workflow)
+auto_detect_remappings = true
+
+# Explicit remappings for npm packages
+remappings = [
+    "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+    "forge-std/=node_modules/forge-std/src/"
+]
+
+# Build settings
+bytecode_hash = "ipfs"
+cbor_metadata = true
+sparse_mode = false
+build_info = true
+
+# Testing settings
+ffi = false
+verbosity = 3
+fs_permissions = [{ access = "read-write", path = "./" }]
+
+# Gas settings
+gas_reports = ["*"]
+gas_limit = 9223372036854775807
+
+# Formatter settings (forge fmt)
+[profile.default.fmt]
+bracket_spacing = true
+int_types = "long"
+line_length = 120
+multiline_func_header = "all"
+number_underscore = "thousands"
+quote_style = "double"
+single_line_statement_blocks = "preserve"
+tab_width = 4
+wrap_comments = true
+
+# Sepolia testnet configuration
+[rpc_endpoints]
+mainnet = "${MAINNET_RPC_URL}"
+sepolia = "${SEPOLIA_RPC_URL}"
+anvil = "http://127.0.0.1:8545"
+
+# Etherscan API keys for verification
+[etherscan]
+mainnet = { key = "${ETHERSCAN_API_KEY}" }
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+# Local development profile (faster compilation)
+[profile.dev]
+optimizer = false
+via_ir = false
+
+# CI profile (stricter checks)
+[profile.ci]
+fuzz = { runs = 10000 }
+invariant = { runs = 1000 }
+verbosity = 4
